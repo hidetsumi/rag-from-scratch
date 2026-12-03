@@ -1,0 +1,17 @@
+# Postgres 17 with the pgvector extension preinstalled.
+# Port 5433 on your Mac so it doesn't clash with another Postgres on 5432.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+      POSTGRES_DB: rag
+    ports:
+      - "5433:5432"
+    volumes:
+      - ragdata:/var/lib/postgresql/data          # data survives when the container stops
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql  # creates the table on first start
+
+volumes:
+  ragdata:
